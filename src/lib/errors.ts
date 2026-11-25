@@ -37,4 +37,20 @@ export const E = {
     new AppError(409, "DUPLICATE", `${field} is already registered.`),
   invalidState: () =>
     new AppError(409, "INVALID_STATE", "This signup is no longer pending."),
+  notFoundMenuItem: () =>
+    new AppError(404, "NOT_FOUND", "That menu item does not exist."),
+  dishInactive: () =>
+    new AppError(
+      422,
+      "DISH_INACTIVE",
+      "This dish is not active and cannot be added to a menu.",
+    ),
+  duplicateMenuItem: () =>
+    new AppError(
+      409,
+      "DUPLICATE",
+      "This dish is already on the menu for that session.",
+    ),
+  unknownSession: () =>
+    new AppError(422, "UNKNOWN_SESSION", "That meal session does not exist."),
 };

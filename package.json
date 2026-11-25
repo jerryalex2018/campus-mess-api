@@ -10,7 +10,8 @@
     "seed": "tsx scripts/seed.ts",
     "verify:s0": "tsx scripts/verify-s0.ts",
     "create-admin": "tsx scripts/create-admin.ts",
-    "verify:s1a": "tsx scripts/verify-s1a.ts"
+    "verify:s1a": "tsx scripts/verify-s1a.ts",
+    "verify:s2a": "tsx scripts/verify-s2a.ts"
   },
   "keywords": [],
   "type": "commonjs",

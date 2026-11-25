@@ -2,8 +2,11 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
+import cookieParser from "cookie-parser";
 import { env } from "./config/env";
 import { pool } from "./config/db";
+import { apiRouter } from "./routes";
+import { errorHandler } from "./middleware/errorHandler";
 
 export function createApp() {
   const app = express();
@@ -13,6 +16,7 @@ export function createApp() {
   app.use(helmet());
   app.use(compression());
   app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
+  app.use(cookieParser());
   app.use(express.json({ limit: "100kb" }));
 
   app.get("/health", (_req, res) => {
@@ -27,6 +31,9 @@ export function createApp() {
       res.status(503).json({ ok: false, db: "down" });
     }
   });
+
+  app.use("/api", apiRouter);
+  app.use(errorHandler);
 
   return app;
 }

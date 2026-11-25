@@ -9,6 +9,15 @@ const schema = z.object({
   DB_USER: z.string(),
   DB_PASSWORD: z.string().default(""),
   DB_NAME: z.string(),
+  JWT_SECRET: z.string().min(32),
+  NATIONAL_ID_KEY: z
+    .string()
+    .regex(/^[0-9a-fA-F]{64}$/, "NATIONAL_ID_KEY must be 64 hex characters"),
+  ID_HASH_SECRET: z.string().min(32),
+  COOKIE_SECURE: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
 });
 
 export const env = schema.parse(process.env);

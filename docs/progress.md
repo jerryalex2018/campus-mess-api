@@ -4,7 +4,7 @@
 |-------|-------------|-------------------|--------------------------------------|
 | S0    | done        | npm run verify:s0 | Schema, seed, health endpoints       |
 | S1    | in progress (S1a done) | npm run verify:s1a | Backend auth and approval passing; frontend pending |                                |
-| S2    | not started | -                 |                                      |
+| S2    | in progress (S2a done) | npm run verify:s2a | Menu read endpoint passing; frontend (S2b) pending |-                 |                                      |
 | S3    | not started | -                 |                                      |
 | S4    | not started | -                 |                                      |
 | S5    | not started | -                 |                                      |

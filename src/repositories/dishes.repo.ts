@@ -8,6 +8,14 @@ export interface DishRow extends RowDataPacket {
   active: number;
 }
 
+export interface DishWithImageRow extends RowDataPacket {
+  id: number;
+  name: string;
+  active: number;
+  image_url: string | null;
+  image_key: string | null;
+}
+
 export interface SessionRow extends RowDataPacket {
   id: number;
   key: string;
@@ -41,5 +49,23 @@ export const dishesRepo = {
       "SELECT id, name, active FROM dishes ORDER BY name",
     );
     return rows;
+  },
+
+  async findWithImage(id: number): Promise<DishWithImageRow | null> {
+    const [rows] = await pool.query<DishWithImageRow[]>(
+      "SELECT id, name, active, image_url, image_key FROM dishes WHERE id = ?",
+      [id],
+    );
+    return rows[0] ?? null;
+  },
+
+  async setImage(
+    id: number,
+    image: { url: string; key: string },
+  ): Promise<void> {
+    await pool.query(
+      "UPDATE dishes SET image_url = ?, image_key = ? WHERE id = ?",
+      [image.url, image.key, id],
+    );
   },
 };

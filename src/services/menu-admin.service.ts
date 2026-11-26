@@ -45,6 +45,12 @@ export async function removeMenuItem(menuItemId: number) {
   );
   if (!row) throw E.notFoundMenuItem();
 
+  const [[history]] = await pool.query<any[]>(
+    "SELECT COUNT(*) AS n FROM availability_log WHERE menu_item_id = ?",
+    [menuItemId],
+  );
+  if (Number(history.n) > 0) throw E.menuItemHasHistory();
+
   await pool.query("DELETE FROM menu_items WHERE id = ?", [menuItemId]);
   cache.delete(menuCacheKey(row.date));
 

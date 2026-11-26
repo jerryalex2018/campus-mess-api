@@ -53,4 +53,23 @@ export const E = {
     ),
   unknownSession: () =>
     new AppError(422, "UNKNOWN_SESSION", "That meal session does not exist."),
+  menuItemHasHistory: () =>
+    new AppError(
+      409,
+      "HAS_HISTORY",
+      "This dish has availability history. Set it to Finished instead of removing it.",
+    ),
+
+  imageRequired: () =>
+    new AppError(422, "IMAGE_REQUIRED", "Choose an image to upload."),
+  unsupportedImage: () =>
+    new AppError(422, "UNSUPPORTED_IMAGE", "Upload a JPG, PNG or WebP image."),
+  imageTooLarge: () =>
+    new AppError(422, "IMAGE_TOO_LARGE", "Images must be 5 MB or smaller."),
+  imageStorageFailed: () =>
+    new AppError(
+      502,
+      "IMAGE_STORAGE_FAILED",
+      "The image could not be stored. Please try again.",
+    ),
 };

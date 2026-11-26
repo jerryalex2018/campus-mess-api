@@ -4,6 +4,7 @@ import type { AvailabilityLevel } from "../shared/availability";
 
 export type MenuItemDto = {
   menuItemId: number;
+  dishId:number;
   name: string;
   description: string | null;
   price: number;
@@ -49,10 +50,11 @@ function groupBySession(rows: MenuRow[]): SessionDto[] {
     }
 
     // Skip sessions with no dish today, and dishes marked inactive.
-    if (r.menuItemId == null || r.name == null) continue;
+    if (r.menuItemId == null || r.dishId == null || r.name == null) continue;
 
     sessions.get(r.sessionKey)!.items.push({
       menuItemId: r.menuItemId,
+      dishId: r.dishId,
       name: r.name,
       description: r.description,
       price: r.price ?? 0,

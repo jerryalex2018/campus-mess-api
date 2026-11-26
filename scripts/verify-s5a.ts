@@ -90,16 +90,16 @@ async function main() {
   checks.totalsStartAtZero = body.totalLoaded === 0 && body.mealsSpent === 0;
 
   // Band edges: each balance must map to its band
-  const cases: Array<[number, string]> = [
-    [150, "low"],
-    [200, "low"],
-    [201, "warn"],
-    [499, "warn"],
-    [500, "normal"],
-    [1199, "normal"],
-    [1200, "good"],
-    [5000, "good"],
-  ];
+ const cases: Array<[number, string]> = [
+   [150, "low"],
+   [200, "low"],
+   [201, "warn"],
+   [499, "warn"],
+   [500, "normal"],
+   [1999, "normal"],
+   [2000, "good"],
+   [5000, "good"],
+ ];
 
   for (const [amount, expected] of cases) {
     await pool.query("UPDATE wallets SET balance = ? WHERE student_id = ?", [

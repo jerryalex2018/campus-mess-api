@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
-"start": "node dist/server.js",
+    "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
     "migrate": "tsx scripts/migrate.ts",
     "seed": "tsx scripts/seed.ts",
@@ -15,7 +15,8 @@
     "verify:s1a": "tsx scripts/verify-s1a.ts",
     "verify:s2a": "tsx scripts/verify-s2a.ts",
     "verify:s3a": "tsx scripts/verify-s3a.ts",
-    "verify:s4a": "tsx scripts/verify-s4a.ts"
+    "verify:s4a": "tsx scripts/verify-s4a.ts",
+    "verify:s5a": "tsx scripts/verify-s5a.ts"
   },
   "keywords": [],
   "type": "commonjs",

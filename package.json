@@ -16,7 +16,8 @@
     "verify:s2a": "tsx scripts/verify-s2a.ts",
     "verify:s3a": "tsx scripts/verify-s3a.ts",
     "verify:s4a": "tsx scripts/verify-s4a.ts",
-    "verify:s5a": "tsx scripts/verify-s5a.ts"
+    "verify:s5a": "tsx scripts/verify-s5a.ts",
+    "verify:s6a": "tsx scripts/verify-s6a.ts"
   },
   "keywords": [],
   "type": "commonjs",

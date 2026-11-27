@@ -72,4 +72,10 @@ export const E = {
       "IMAGE_STORAGE_FAILED",
       "The image could not be stored. Please try again.",
     ),
+  invalidCursor: () =>
+    new AppError(
+      422,
+      "INVALID_CURSOR",
+      "The page request is no longer valid. Reload the statement.",
+    ),
 };

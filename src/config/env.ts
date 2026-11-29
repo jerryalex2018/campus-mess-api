@@ -21,6 +21,13 @@ const schema = z.object({
   CLOUDINARY_CLOUD_NAME: z.string().min(1),
   CLOUDINARY_API_KEY: z.string().min(1),
   CLOUDINARY_API_SECRET: z.string().min(1),
+  MPESA_ENV: z.enum(["sandbox", "production"]).default("sandbox"),
+  MPESA_CONSUMER_KEY: z.string().min(1),
+  MPESA_CONSUMER_SECRET: z.string().min(1),
+  MPESA_SHORTCODE: z.string().min(1).default("174379"),
+  MPESA_PASSKEY: z.string().min(1),
+  MPESA_CALLBACK_BASE: z.string().url(),
+  MPESA_TEST_PHONE: z.string().optional(),
 });
 
 export const env = schema.parse(process.env);

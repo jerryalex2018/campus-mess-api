@@ -5,6 +5,7 @@ import { menuRouter } from "./menu.routes";
 import { walletRouter } from "./wallet.routes";
 import { statementsRouter } from "./statements.routes";
 import { estimatesRouter } from "./estimates.routes";
+import { mpesaRouter } from "./mpesa.routes";
 
 export const apiRouter = Router();
 
@@ -14,3 +15,4 @@ apiRouter.use("/menu", menuRouter);
 apiRouter.use("/wallet", walletRouter);
 apiRouter.use("/statements", statementsRouter);
 apiRouter.use("/estimates", estimatesRouter);
+apiRouter.use("/mpesa", mpesaRouter);

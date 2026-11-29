@@ -1,6 +1,7 @@
 import type { PoolConnection } from "mysql2/promise";
 import type { RowDataPacket } from "mysql2";
 import { pool } from "../config/db";
+import { E } from "../lib/errors";
 
 export interface WalletSummaryRow extends RowDataPacket {
   balance: number;
@@ -16,7 +17,34 @@ export const walletsRepo = {
     );
   },
 
-  /** Balance plus lifetime totals, read in one query. Null if the student has no wallet. */
+  async balanceOf(studentId: number): Promise<number | null> {
+    const [[row]] = await pool.query<any[]>(
+      "SELECT balance FROM wallets WHERE student_id = ?",
+      [studentId],
+    );
+    return row?.balance ?? null;
+  },
+
+  /** Adds money under a row lock and returns the new balance. */
+  async credit(
+    conn: PoolConnection,
+    studentId: number,
+    amount: number,
+  ): Promise<number> {
+    const [[row]] = await conn.query<any[]>(
+      "SELECT balance FROM wallets WHERE student_id = ? FOR UPDATE",
+      [studentId],
+    );
+    if (!row) throw E.notFound("Wallet");
+
+    const next = row.balance + amount;
+    await conn.query("UPDATE wallets SET balance = ? WHERE student_id = ?", [
+      next,
+      studentId,
+    ]);
+    return next;
+  },
+
   async summaryFor(studentId: number): Promise<WalletSummaryRow | null> {
     const [rows] = await pool.query<WalletSummaryRow[]>(
       `SELECT w.balance,

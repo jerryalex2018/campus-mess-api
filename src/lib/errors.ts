@@ -78,4 +78,34 @@ export const E = {
       "INVALID_CURSOR",
       "The page request is no longer valid. Reload the statement.",
     ),
+  notApproved: () =>
+    new AppError(
+      403,
+      "NOT_APPROVED",
+      "Your account must be approved before you can top up.",
+    ),
+  idempotencyKeyRequired: () =>
+    new AppError(
+      400,
+      "IDEMPOTENCY_KEY_REQUIRED",
+      "This request needs an Idempotency-Key header.",
+    ),
+  idempotencyConflict: () =>
+    new AppError(
+      409,
+      "IDEMPOTENCY_CONFLICT",
+      "That request id was used for a different amount. Start a new top-up.",
+    ),
+  paymentUnavailable: () =>
+    new AppError(
+      502,
+      "MPESA_UNAVAILABLE",
+      "The payment service is unavailable. Try again in a minute.",
+    ),
+  invalidPhone: () =>
+    new AppError(
+      422,
+      "INVALID_PHONE",
+      "The phone number on this account is not valid for M-Pesa.",
+    ),
 };

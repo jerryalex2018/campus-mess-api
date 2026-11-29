@@ -24,21 +24,25 @@ function toDto(row: TopupRow) {
 export async function createTopup(
   studentId: number,
   amount: number,
+  phoneInput: string | undefined,
   idempotencyKey: string,
 ) {
+  const student = await studentsRepo.findById(studentId);
+  if (!student || student.status !== "approved") throw E.notApproved();
+
+  // Validated before any row is written, so a bad number leaves no trace.
+  const msisdn = toMsisdn(phoneInput || student.phone);
+
   const existing = await topupsRepo.findByIdempotency(
     studentId,
     idempotencyKey,
   );
   if (existing) {
-    if (existing.amount !== amount) throw E.idempotencyConflict();
+    // The same key must mean the same request: same amount and same phone.
+    if (existing.amount !== amount || existing.phone !== msisdn)
+      throw E.idempotencyConflict();
     return toDto(existing);
   }
-
-  const student = await studentsRepo.findById(studentId);
-  if (!student || student.status !== "approved") throw E.notApproved();
-
-  const msisdn = toMsisdn(student.phone);
 
   let topupId: number;
   try {
@@ -71,6 +75,7 @@ export async function createTopup(
       id: topupId,
       student_id: studentId,
       amount,
+      phone: msisdn,
       status: "pending",
       checkout_request_id: push.checkoutRequestId,
       mpesa_receipt: null,

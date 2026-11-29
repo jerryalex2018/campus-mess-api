@@ -8,11 +8,8 @@ export async function createTopupHandler(req: Request, res: Response) {
   const key = req.header("Idempotency-Key");
   if (!key || !KEY_PATTERN.test(key)) throw E.idempotencyKeyRequired();
 
-  const result = await createTopup(
-    req.user!.id,
-    req.validated.body.amount,
-    key,
-  );
+  const { amount, phone } = req.validated.body;
+  const result = await createTopup(req.user!.id, amount, phone, key);
   res.status(202).json(result);
 }
 

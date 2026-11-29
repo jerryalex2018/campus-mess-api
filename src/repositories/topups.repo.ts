@@ -8,13 +8,14 @@ export interface TopupRow extends RowDataPacket {
   id: number;
   student_id: number;
   amount: number;
+  phone: string | null;
   status: "pending" | "success" | "failed";
   checkout_request_id: string | null;
   mpesa_receipt: string | null;
   failure_reason: string | null;
 }
 
-const COLUMNS = `id, student_id, amount, status, checkout_request_id, mpesa_receipt, failure_reason`;
+const COLUMNS = `id, student_id, amount, phone, status, checkout_request_id, mpesa_receipt, failure_reason`;
 
 export const topupsRepo = {
   async findByIdempotency(

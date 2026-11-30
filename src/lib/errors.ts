@@ -110,4 +110,30 @@ export const E = {
     ),
   notificationNotFound: () =>
     new AppError(404, "NOT_FOUND", "That notification could not be found."),
+  sessionClosed: (label: string) =>
+    new AppError(
+      422,
+      "SESSION_CLOSED",
+      `${label} is not being served right now.`,
+    ),
+  insufficientBalance: () =>
+    new AppError(
+      422,
+      "INSUFFICIENT_BALANCE",
+      "This student does not have enough balance for this meal.",
+    ),
+  dishNotOnMenu: () =>
+    new AppError(
+      422,
+      "DISH_NOT_ON_MENU",
+      "One of the dishes is not on the menu for this session today.",
+    ),
+  dishSoldOut: (name: string) =>
+    new AppError(422, "DISH_SOLD_OUT", `${name} is finished for today.`),
+  studentNotApproved: () =>
+    new AppError(
+      422,
+      "STUDENT_NOT_APPROVED",
+      "This student account is not active.",
+    ),
 };

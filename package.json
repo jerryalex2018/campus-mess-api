@@ -19,7 +19,9 @@
     "verify:s5a": "tsx scripts/verify-s5a.ts",
     "verify:s6a": "tsx scripts/verify-s6a.ts",
     "verify:s7a": "tsx scripts/verify-s7a.ts",
-    "verify:s8": "tsx scripts/verify-s8.ts"
+    "verify:s8": "tsx scripts/verify-s8.ts",
+    "create-staff": "tsx scripts/create-staff.ts",
+    "verify:s9a": "tsx scripts/verify-s9a.ts"
   },
   "keywords": [],
   "type": "commonjs",

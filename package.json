@@ -18,7 +18,8 @@
     "verify:s4a": "tsx scripts/verify-s4a.ts",
     "verify:s5a": "tsx scripts/verify-s5a.ts",
     "verify:s6a": "tsx scripts/verify-s6a.ts",
-    "verify:s7a": "tsx scripts/verify-s7a.ts"
+    "verify:s7a": "tsx scripts/verify-s7a.ts",
+    "verify:s8": "tsx scripts/verify-s8.ts"
   },
   "keywords": [],
   "type": "commonjs",
@@ -34,6 +35,7 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "mysql2": "^3.24.6",
+    "nodemailer": "^10.6.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -45,6 +47,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "^2.3.0",
     "@types/node": "^22.20.6",
+    "@types/nodemailer": "^8.0.2",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }

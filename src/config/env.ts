@@ -28,6 +28,12 @@ const schema = z.object({
   MPESA_PASSKEY: z.string().min(1),
   MPESA_CALLBACK_BASE: z.string().url(),
   MPESA_TEST_PHONE: z.string().optional(),
+  MAIL_HOST: z.string().min(1),
+  MAIL_PORT: z.coerce.number().default(465),
+  MAIL_USER: z.string().min(1),
+  MAIL_PASSWORD: z.string().min(1),
+  MAIL_FROM: z.string().min(1),
+  ADMIN_EMAIL: z.string().email(),
 });
 
 export const env = schema.parse(process.env);

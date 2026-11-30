@@ -108,4 +108,6 @@ export const E = {
       "INVALID_PHONE",
       "The phone number on this account is not valid for M-Pesa.",
     ),
+  notificationNotFound: () =>
+    new AppError(404, "NOT_FOUND", "That notification could not be found."),
 };

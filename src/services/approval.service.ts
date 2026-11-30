@@ -4,6 +4,11 @@ import { withTransaction } from "../lib/transaction";
 import { studentsRepo, type Status } from "../repositories/students.repo";
 import { walletsRepo } from "../repositories/wallets.repo";
 import { approvalsRepo } from "../repositories/approvals.repo";
+import {
+  notifyStudentApproved,
+  notifyStudentRejected,
+} from "./student-mail.service";
+import { pool } from "../config/db";
 
 export async function listSignups(status: Status, limit: number) {
   const rows = await studentsRepo.listByStatus(status, limit);
@@ -13,7 +18,6 @@ export async function listSignups(status: Status, limit: number) {
     fullName: r.full_name,
     email: r.email,
     phone: r.phone,
-    // Admin-only endpoint. Never log this value.
     nationalId: r.national_id_enc ? decryptNationalId(r.national_id_enc) : null,
     status: r.status,
     approvalDueAt: r.approval_due_at ? r.approval_due_at.toISOString() : null,
@@ -28,10 +32,10 @@ async function decide(
   action: "approve" | "reject",
   reason: string | null,
 ) {
-  await withTransaction(async (conn) => {
-    const student = await studentsRepo.lockForUpdate(conn, studentId);
-    if (!student || student.role !== "student") throw E.notFound("Signup");
-    if (student.status !== "pending") throw E.invalidState();
+  const student = await withTransaction(async (conn) => {
+    const row = await studentsRepo.lockForUpdate(conn, studentId);
+    if (!row || row.role !== "student") throw E.notFound("Signup");
+    if (row.status !== "pending") throw E.invalidState();
 
     await studentsRepo.setDecision(
       conn,
@@ -46,7 +50,20 @@ async function decide(
     }
 
     await approvalsRepo.log(conn, { studentId, adminId, action, reason });
+
+    const [[full]] = await conn.query<any[]>(
+      "SELECT full_name, email FROM students WHERE id = ?",
+      [studentId],
+    );
+    return full as { full_name: string; email: string };
   });
+
+  // Sent after the commit. A mail failure never undoes the decision.
+  if (action === "approve") {
+    await notifyStudentApproved(student.email, student.full_name);
+  } else {
+    await notifyStudentRejected(student.email, student.full_name, reason ?? "");
+  }
 
   return { status: action === "approve" ? "approved" : "rejected" } as const;
 }
